@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>緊急通報練習システム</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="scenarios.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h2>Emergency Training</h2>
+        <p>119 Emergency Call Simulator</p>
+    </header>
+
+    <main>
+
+        <!-- ホーム画面 -->
+        <section id="home-screen">
+
+            <h1 id="main-title">緊急通報練習システム</h1>
+
+            <div class="emergency-number">119</div>
+
+            <p id="description">
+                緊急時に落ち着いて通報できるように練習しましょう。
+            </p>
+
+        <!-- 言語選択 -->
+            <h2 id="language-title">言語選択 / Language</h2>
+
+            <div class="button-group">
+                <button id="ja-button"
+                        class="selected"
+                        onclick="changeLanguage('ja')">
+                    日本語
+                </button>
+
+                <button id="en-button"
+                        onclick="changeLanguage('en')">
+                    English
+                </button>
+            </div>
+
+        <!-- 練習モード選択 -->
+            <h2 id="mode-title">練習モード</h2>
+
+            <div class="mode-grid">
+                <button class="mode-button selected"
+                        id="normal"
+                        onclick="selectMode('normal')">
+                    一般向け
+                </button>
+
+                <button class="mode-button"
+                        id="child"
+                        onclick="selectMode('child')">
+                    子ども向け
+                </button>
+
+                <button class="mode-button"
+                        id="senior"
+                        onclick="selectMode('senior')">
+                    高齢者向け
+                </button>
+
+                <button class="mode-button"
+                        id="foreign"
+                        onclick="selectMode('foreign')">
+                    外国人向け
+                </button>
+            </div>
+
+            <button id="start-button"
+                    onclick="startTraining()">
+                練習を始める
+            </button>
+
+        </section>
+
+        <!-- シナリオ選択画面 -->
+        <section id="scenario-screen" hidden>
+
+            <h1 id="scenario-title">
+                シナリオ選択
+            </h1>
+
+            <div class="scenario-list">
+                <button id="fire-button"
+                        onclick="selectScenario('fire')">
+                    火災
+                </button>
+                <button id="medical-button"
+                        onclick="selectScenario('medical')">
+                    救急</button>
+                <button id="earthquake-button"
+                        onclick="selectScenario('earthquake')">
+                    地震による被害
+                </button>
+            </div>
+
+            <button id="back-button"
+                    onclick="backToHome()">
+                ホームに戻る
+            </button>
+
+        </section>
+
+        <!-- 緊急通報画面 -->
+        <section id="call-screen" hidden>
+
+            <h1 id="call-title">緊急通報練習</h1>
+
+        <div class="call-status">
+            <span class="status-dot"></span>
+            <span id="call-status-text">模擬通報中</span>
+        </div>
+
+        <!-- シナリオの説明 -->
+        <div class="scenario-description">
+
+            <h2 id="situation-heading">現在の状況</h2>
+
+            <h3 id="situation-title"></h3>
+
+            <p id="situation-text"></p>
+
+        </div>
+
+        <!-- 会話履歴 -->
+        <div id="chat-box"
+             role="log"
+             aria-live="polite">
+        </div>
+
+        <!-- 入力欄 -->
+        <div class="input-area">
+
+            <input type="text"
+                   id="user-input"
+                   aria-label="通報内容"
+                   placeholder="通報内容を入力してください"
+                   autocomplete="off">
+
+            <button id="send-button"
+                    onclick="sendMessage()">
+                送信
+            </button>
+
+        </div>
+
+        <!-- 終了ボタン -->
+        <button id="end-button"
+                onclick="endTraining()">
+            練習を終了する
+        </button>
+
+    </section>
+
+
+        <div class="warning" id="warning-text">
+            ※ このサイトは訓練専用です。
+            実際の119番には接続されません。
+        </div>
+
+    </main>
+
+    <footer>
+        Disaster Prevention Education Project
+    </footer>
+
+</body>
+</html>
